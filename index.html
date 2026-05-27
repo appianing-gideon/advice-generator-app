@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Frontend Mentor | Advice generator app</title>
+</head>
+
+<body>
+  <div class="container">
+    <h5>Advice #<span class="advice-number"></span></h5>
+    <p class="advice-text"></p>
+    <img src="images/pattern-divider-desktop.svg" class="divider" alt="pattern-divider">
+    <div class="dice-container">
+      <img src="images/icon-dice.svg" alt="dice" class="dice">
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const adviceNumber = document.querySelector('.advice-number');
+      const adviceText = document.querySelector('.advice-text');
+      const dice = document.querySelector('.dice');
+
+      async function newAdvice() {
+        adviceNumber.textContent = '...';
+        adviceText.textContent = 'Loading advice...';
+
+        try {
+          const res = await fetch('https://api.adviceslip.com/advice', { cache: 'no-store' });
+          const data = await res.json();
+          adviceNumber.textContent = data.slip.id;
+          adviceText.textContent = `"${data.slip.advice}"`;
+        } catch (error) {
+          adviceText.textContent = 'Failed to load advice. Please try again.';
+        }
+      }
+
+      newAdvice();
+      dice.addEventListener('click', newAdvice);
+    });
+  </script>
+</body>
+
+</html>
